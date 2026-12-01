@@ -1,0 +1,1 @@
+# Codigo para controlar a movimentacao do personagem
