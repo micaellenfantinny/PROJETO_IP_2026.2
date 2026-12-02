@@ -4,11 +4,11 @@
 
 | Integrante | Credencial CIn | Tarefas |
 |------------|----------------|---------|
-| Ana Helena Notaro | `ahman` | Movimentacao |
-| Ana Julia Andrade | `ajsa` | Coletaveis |
-| Melina Dias | `mdp` | a decidir |
+| Ana Helena Notaro | `ahman` | Movimentação |
+| Ana Julia Andrade | `ajsa` | Coletáveis |
+| Melina Dias | `mdp` | Trilha sonora e Mapa |
 | Micaellen Fantinny | `mflc2` | Assets |
-| Vicente Scripnick | `vls2` | Colisoes |
+| Vicente Scripnick | `vls2` | Colisões |
 
 ---
 
