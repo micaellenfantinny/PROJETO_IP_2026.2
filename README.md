@@ -2,13 +2,13 @@
 
 ## 👥 Equipe
 
-| Integrante | Credencial CIn |
-|------------|----------------|
-| Ana Helena Notaro | `ahman` |
-| Ana Julia Andrade | `ajsa` |
-| Melina Dias | `mdp` |
-| Micaellen Fantinny | `mflc2` |
-| Vicente Scripnick | `vls2` |
+| Integrante | Credencial CIn | Tarefas |
+|------------|----------------|---------|
+| Ana Helena Notaro | `ahman` | Movimentacao |
+| Ana Julia Andrade | `ajsa` | Coletaveis |
+| Melina Dias | `mdp` | a decidir |
+| Micaellen Fantinny | `mflc2` | Assets |
+| Vicente Scripnick | `vls2` | Colisoes |
 
 ---
 
