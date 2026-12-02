@@ -4,9 +4,9 @@
 
 | Integrante | Credencial CIn | Tarefas |
 |------------|----------------|---------|
-| Ana Helena Notaro | `ahman` | Programação da movimentação do personagem |
+| Ana Helena Notaro | `ahman` | Programação da movimentação do personagem. |
 | Ana Julia Andrade | `ajsa` | Programação dos itens coletáveis |
-| Melina Dias | `mdp` | Sprite do personagem, e programação da trilha sonora e mapa |
+| Melina Dias | `mdp` | Sprite do personagem, programação da trilha sonora e mapa |
 | Micaellen Fantinny | `mflc2` | Design da capa, sprites e programação da tela de menu e layout |
 | Vicente Scripnick | `vls2` | Programação das colisões |
 
