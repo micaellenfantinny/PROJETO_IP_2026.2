@@ -46,15 +46,17 @@ PROJETO_IP_2026.2/
 │           └── menina.png
 │
 ├── src/
-│   ├── main.py
-│   ├── configuracoes.py
 │   ├── botao.py
-│   ├── menu.py
-│   ├── jogar.py
-│   ├── instrucoes.py
+│   ├── coleta.py
+│   ├── configuracoes.py
 │   ├── creditos.py
-│   ├── movimentacao.py
-│   └── coleta.py
+│   ├── hud.py
+│   ├── instrucoes.py
+│   ├── jogar.py
+│   ├── main.py
+|   ├── menu.py
+│   └── meovimentacao.py
+|
 │
 ├── .gitignore
 └── README.md
