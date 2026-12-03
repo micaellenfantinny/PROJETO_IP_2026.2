@@ -41,7 +41,9 @@ PROJETO_IP_2026.2/
 │   ├── backgrounds/
 │   └── sprites/
 │       ├── coletaveis/
-│       └── interface/
+│       ├── interface/
+│       └── personagem/
+│           └── menina.png
 │
 ├── src/
 │   ├── main.py
@@ -57,6 +59,7 @@ PROJETO_IP_2026.2/
 ├── .gitignore
 └── README.md
 ```
+
 
 
 ## 5. Desafios e erros enfrentados 
