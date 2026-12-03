@@ -34,6 +34,7 @@ Será que você consegue chegar a tempo ou vai precisar encarar a segunda chamad
 
 O CIn Surfers possui uma arquitetura modular, baseada nos conceitos de Programação Orientada a Objetos (POO). O código é organizado em módulos com responsabilidades específicas, separando o gerenciamento das telas, as configurações gerais, os componentes de interface e as mecânicas do jogo. Abaixo está a estruturação utilizada:
 
+```text
 PROJETO_IP_2026.2/
 │
 ├── assets/
@@ -55,6 +56,8 @@ PROJETO_IP_2026.2/
 │
 ├── .gitignore
 └── README.md
+```
+
 
 ## 5. Desafios e erros enfrentados 
 
