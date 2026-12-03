@@ -16,7 +16,7 @@ class coletavel(pygame.sprite.Sprite):
 
 # funcao que busca e carrega imagens e animacoes
     def carregarimagens(self):
-        diretorio = os.path.join(os.getcwd(), 'assets', 'sprites/coletaveis')
+        diretorio = os.path.join(os.getcwd(), 'assets', 'sprites', 'coletaveis')
         self.caminho = os.path.join(diretorio, self.arquivo)
         self.img = pygame.image.load(self.caminho).convert_alpha()
 
@@ -58,7 +58,7 @@ class Cracha(coletavel):
 class Relogio(coletavel):
     def ___init___(self):
         super().___init__()
-        self.arquivo = 'relogio_spritesheet.png'
+        self.arquivo = 'relógio_spritesheet.png'
         self.frames = 4
         self.inicio = (900, 250)
         self.carregarimagens()
