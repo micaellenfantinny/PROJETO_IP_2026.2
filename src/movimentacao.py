@@ -36,11 +36,18 @@ while True:
                 y = y_inicial
 
             if event.key == K_w or event.key == K_UP:
-                y -= altura/3
+                delta_y = 0
+                while delta_y < altura/3:
+                    y -= 1/4
+                    delta_y += 1/4
                 if y < altura/6 - 20:
                     y = altura/6 - 20
             if event.key == K_s or event.key == K_DOWN:
-                y += altura/3
+                delta_y = 0
+                while delta_y < altura/3:
+                    y += 1/4
+                    delta_y += 1/4
+                """y += altura/3"""    
                 if y > 5*altura/6 - 20:
                     y = 5*altura/6 - 20
 
