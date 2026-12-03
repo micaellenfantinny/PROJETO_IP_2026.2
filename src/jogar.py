@@ -22,13 +22,13 @@ class Jogar:
         self.retomar_hover = pygame.image.load("assets/sprites/interface/bot_pausar4efeito.png").convert_alpha()
 
         # tamanho das imagens
-        self.pausar = pygame.transform.scale(self.pausar, (96, 96))
-        self.pausar_hover = pygame.transform.scale(self.pausar_hover, (96, 96))
-        self.retomar = pygame.transform.scale(self.retomar, (96, 96))
-        self.retomar_hover = pygame.transform.scale(self.retomar_hover, (96, 96))
+        self.pausar = pygame.transform.scale(self.pausar, (128, 128))
+        self.pausar_hover = pygame.transform.scale(self.pausar_hover, (128, 128))
+        self.retomar = pygame.transform.scale(self.retomar, (128, 128))
+        self.retomar_hover = pygame.transform.scale(self.retomar_hover, (128, 128))
 
         # posição do botão
-        self.retangulo_pausa = self.pausar.get_rect(topright=(largura - 20, 10))
+        self.retangulo_pausa = self.pausar.get_rect(topright=(largura - 20, -20))
 
     # alternar entre pausa e retomada do jogo
     def alternar_pausa(self):
