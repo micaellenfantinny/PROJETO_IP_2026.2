@@ -5,10 +5,10 @@
 | Integrante | Credencial CIn | Divisão de Tarefas |
 |------------|----------------|---------|
 | Ana Helena Notaro | `ahman` | Programação da movimentação do personagem. |
-| Ana Julia Andrade | `ajsa` | Programação dos itens coletáveis |
-| Melina Dias | `mdp` | Sprite do personagem, programação da trilha sonora e mapa |
-| Micaellen Fantinny | `mflc2` | Design da capa, sprites e programação da tela de menu e layout |
-| Vicente Scripnick | `vls2` | Programação das colisões |
+| Ana Julia Andrade | `ajsa` | Programação dos itens coletáveis. |
+| Melina Dias | `mdp` | Sprite do personagem, programação da trilha sonora e mapa. |
+| Micaellen Fantinny | `mflc2` | Design da capa, sprites e programação da tela de menu e layout. |
+| Vicente Scripnick | `vls2` | Programação das colisões. |
 
 ---
 
@@ -31,6 +31,33 @@ Será que você consegue chegar a tempo ou vai precisar encarar a segunda chamad
 ## 3. Ferramentas utilizadas 
 
 ## 4. Estruturação do código 🖥️
+
+O CIn Surfers possui uma arquitetura modular, baseada nos conceitos de Programação Orientada a Objetos (POO). O código é organizado em módulos com responsabilidades específicas, separando o gerenciamento das telas, as configurações gerais, os componentes de interface e as mecânicas do jogo. Abaixo está a estruturação utilizada:
+
+```text
+PROJETO_IP_2026.2/
+│
+├── assets/
+│   ├── backgrounds/
+│   └── sprites/
+│       ├── coletaveis/
+│       └── interface/
+│
+├── src/
+│   ├── main.py
+│   ├── configuracoes.py
+│   ├── botao.py
+│   ├── menu.py
+│   ├── jogar.py
+│   ├── instrucoes.py
+│   ├── creditos.py
+│   ├── movimentacao.py
+│   └── coleta.py
+│
+├── .gitignore
+└── README.md
+```
+
 
 ## 5. Desafios e erros enfrentados 
 
