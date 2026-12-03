@@ -1,6 +1,7 @@
 import pygame
 from configuracoes import VINHO
 from botao import Botao
+from movimentacao import Mov_personagem
 
 
 class Jogar:
@@ -9,7 +10,9 @@ class Jogar:
         self.altura = altura
         self.pausa = False
         self.voltar = Botao("VOLTAR", 20, 20, 150, 45)
-
+        # movimentacao do player
+        self.mov_player = Mov_personagem(largura, altura)
+       
         # imagens do botão de pausa
         self.pausar = pygame.image.load("assets/sprites/interface/bot_pausar-1.png.png").convert_alpha()
         self.pausar_hover = pygame.image.load("assets/sprites/interface/bot_pausar_efeito.png").convert_alpha()
@@ -38,10 +41,18 @@ class Jogar:
                 if self.retangulo_pausa.collidepoint(event.pos):
                     self.alternar_pausa()
 
+    def reconhecer_mov(self, event):
+        if not self.pausa:
+            self.mov_player.reconhecer_mov(event)
+
+    def atualizar_posicao(self):
+        if not self.pausa:
+            self.mov_player.atualizar_posicao()
 
     def cena(self, tela):
         tela.fill(VINHO)
 
+        self.mov_player.desenho_personagem(tela)
         self.voltar.bordas_caixa(tela)
 
         mouse = pygame.mouse.get_pos()
@@ -58,7 +69,3 @@ class Jogar:
                 imagem = self.pausar
 
         tela.blit(imagem, self.retangulo_pausa)
-
-
-
-        

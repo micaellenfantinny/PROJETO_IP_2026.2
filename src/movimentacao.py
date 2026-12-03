@@ -2,72 +2,72 @@
 
 import pygame
 from pygame.locals import *
-from sys import exit
 
-pygame.init()
+class Mov_personagem:
+    def __init__(self, largura, altura):
+        # caracteristicas da tela
+        self.largura = largura
+        self.altura = altura
 
-#apenas pra fim de entendimento
-# config de tela
-largura = 1050
-altura = 730
-largura_boneco = 40
-altura_boneco = 40
+        # caracteristicas personagem
+        self.largura_personagem = 40
+        self.altura_personagem = 40
 
-jogo = pygame.display.set_mode((largura, altura))\
+        self.faixas = [altura/6, altura/2, 5*altura/6]  # centros das faixas
+        self.faixa_atual = 1  # começa na faixa do meio
 
-#posicao inicial do personagem
-x = 200
-y = (altura - altura_boneco)/2
+        # posicao inicial do personagem
+        self.x = 200
+        self.y = self.faixas[self.faixa_atual] - self.altura_personagem / 2
 
-#loop principal
-while True:
-    jogo.fill((0, 0, 0))
+        self.velocidade_x = 5
+        self.velocidade_y = 12  # troca de faixa
 
-    for event in pygame.event.get():
-        if event.type == QUIT:
-            pygame.quit()
-            exit()
+        # pulo: delta_y = altura acima do chão (0 = no chão)
+        self.pulo = False
+        self.subindo = False
+        self.delta_y = 0
+        self.altura_pulo = 60
+        self.velocidade_pulo = 4
 
+
+    def reconhecer_mov(self, event):
         if event.type == KEYDOWN:
-            y_inicial = y
-            if event.key == K_SPACE:
-               y -= 40
-            if y != y_inicial:
-                y = y_inicial
-
             if event.key == K_w or event.key == K_UP:
-                delta_y = 0
-                while delta_y < altura/3:
-                    y -= 1/4
-                    delta_y += 1/4
-                if y < altura/6 - 20:
-                    y = altura/6 - 20
-            if event.key == K_s or event.key == K_DOWN:
-                delta_y = 0
-                while delta_y < altura/3:
-                    y += 1/4
-                    delta_y += 1/4
-                """y += altura/3"""    
-                if y > 5*altura/6 - 20:
-                    y = 5*altura/6 - 20
+                self.faixa_atual = max(0, self.faixa_atual - 1)
+            elif event.key == K_s or event.key == K_DOWN:
+                self.faixa_atual = min(2, self.faixa_atual + 1)
+            elif event.key == K_SPACE and not self.pulo:
+                self.pulo = True
+                self.subindo = True
 
-    '''if pygame.key.get_pressed()[K_w] or pygame.key.get_pressed()[K_UP]:
-        y -= 1
-        if y < 0:
-            y = 0'''
-    if pygame.key.get_pressed()[K_a] or pygame.key.get_pressed()[K_LEFT]:
-        x -= 1
-        if x < 0:
-            x = 0
-    '''if pygame.key.get_pressed()[K_s] or pygame.key.get_pressed()[K_DOWN]:
-        y += 1
-        if y > altura - 40:
-            y = altura - 40'''
-    if pygame.key.get_pressed()[K_d] or pygame.key.get_pressed()[K_RIGHT]:
-        x += 1
-        if x > largura - largura_boneco:
-            x = largura - largura_boneco
+    def atualizar_posicao(self):
+        teclas = pygame.key.get_pressed()
+        if teclas[K_a] or teclas[K_LEFT]:
+            self.x -= self.velocidade_x
+        if teclas[K_d] or teclas[K_RIGHT]:
+            self.x += self.velocidade_x
+        self.x = max(0, min(self.x, self.largura - self.largura_personagem))
 
-    pygame.draw.rect(jogo, (0, 150, 200), (x, y, largura_boneco, altura_boneco))
+        # troca de faixa: desliza até o alvo
+        y_alvo = self.faixas[self.faixa_atual] - self.altura_personagem / 2
+        if self.y < y_alvo:
+            self.y = min(self.y + self.velocidade_y, y_alvo)
+        elif self.y > y_alvo:
+            self.y = max(self.y - self.velocidade_y, y_alvo)
 
-    pygame.display.update()
+        # pulo: sobe até a altura máxima e depois desce, em velocidade constante
+        if self.pulo:
+            if self.subindo:
+                self.delta_y += self.velocidade_pulo
+                if self.delta_y >= self.altura_pulo:
+                    self.delta_y = self.altura_pulo
+                    self.subindo = False
+            else:
+                self.delta_y -= self.velocidade_pulo
+                if self.delta_y <= 0:
+                    self.delta_y = 0
+                    self.pulo = False
+
+    def desenho_personagem(self, tela):
+        pygame.draw.rect(tela, (0, 150, 200),(self.x, self.y - self.delta_y, self.largura_personagem, self.altura_personagem))

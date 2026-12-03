@@ -9,6 +9,7 @@ from creditos import Creditos
 
 
 pygame.init()
+clock = pygame.time.Clock() #regular qnt de fps no jogo
 
 # config de tela
 tela = pygame.display.set_mode((LARGURA, ALTURA))
@@ -51,6 +52,7 @@ while True:
 
         elif tela_atual == "jogar":
             jogar.click_pausa(event)
+            jogar.reconhecer_mov(event)
 
             if jogar.voltar.click(event):
                 tela_atual = "menu"
@@ -89,6 +91,7 @@ while True:
         menu.sair.bordas_caixa(tela)
 
     elif tela_atual == "jogar":
+        jogar.atualizar_posicao()
         jogar.cena(tela)
 
     elif tela_atual == "instrucoes":
@@ -98,4 +101,5 @@ while True:
         creditos.cena(tela)
 
     pygame.display.update()
+    clock.tick(60)
 
