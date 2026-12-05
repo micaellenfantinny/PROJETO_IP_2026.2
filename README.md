@@ -55,7 +55,7 @@ PROJETO_IP_2026.2/
 │   ├── jogar.py
 │   ├── main.py
 |   ├── menu.py
-│   └── meovimentacao.py
+│   └── movimentacao.py
 |
 │
 ├── .gitignore
