@@ -1,5 +1,4 @@
 import pygame 
-import os 
 # Biblioteca para rodar o jogo e para inserir as imagens
 
 # classe base de todos coletaveis
@@ -23,9 +22,7 @@ class coletavel(pygame.sprite.Sprite):
 
 # funcao que busca e carrega imagens e animacoes
     def carregarimagens(self):
-        diretorio = os.path.join(os.getcwd(), 'assets', 'sprites', 'coletaveis')
-        self.caminho = os.path.join(diretorio, self.arquivo)
-        self.img = pygame.image.load(self.caminho).convert_alpha()
+        self.img = pygame.image.load(self.arquivo).convert_alpha()
 
         largura = self.img.get_width() // self.frames
         altura = self.img.get_height()
@@ -53,7 +50,7 @@ class coletavel(pygame.sprite.Sprite):
 class Cracha(coletavel):
     def ___init___(self):
         super().___init___()
-        self.arquivo = 'cracha.png'
+        self.arquivo = 'assets/sprites/coletaveis/cracha.png'
         self.inicio = (1500, 300)
         self.carregarimagens()
 
@@ -65,7 +62,7 @@ class Cracha(coletavel):
 class Relogio(coletavel):
     def ___init___(self):
         super().___init__()
-        self.arquivo = 'relógio_spritesheet.png'
+        self.arquivo = 'assets/sprites/coletaveis/relógio_spritesheet.png'
         self.frames = 4
         self.inicio = (900, 250)
         self.carregarimagens()
@@ -77,7 +74,7 @@ class Relogio(coletavel):
 class Livro(coletavel):
     def ___init___(self):
         super().___init___()
-        self.arquivo = 'livro_spritesheet.png'
+        self.arquivo = 'assets/sprites/coletaveis/livro_spritesheet.png'
         self.frames = 2
         self.inicio = (500, 300)
         self.carregarimagens()
@@ -98,21 +95,21 @@ class Energetico(coletavel):
 class verde(Energetico):
     def ___init___(self):
         super().___init___()
-        self.arquivo = 'energetico_verde.png'
+        self.arquivo = 'assets/sprites/coletaveis/energetico_verde.png'
         self.inicio = (700, 300)
         self.carregarimagens()
 
 class vermelho(Energetico):
     def ___init___(self):
         super().___init___()
-        self.arquivo = 'energetico_vermelho.png'
+        self.arquivo = 'assets/sprites/coletaveis/energetico_vermelho.png'
         self.inicio = (1100, 400)
         self.carregarimagens()
 
 class laranja(Energetico):
     def ___init___(self):
         super().___init___()
-        self.arquivo = 'energetico_laranja.png'
+        self.arquivo = 'assets/sprites/coletaveis/energetico_laranja.png'
         self.inicio = (1100, 300)
         self.carregarimagens()
         
