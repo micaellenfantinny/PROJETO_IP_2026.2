@@ -4,6 +4,13 @@ import os
 
 # classe base de todos coletaveis
 class coletavel(pygame.sprite.Sprite):
+
+    energia = 100
+    energiamax = 100
+    tempo = 150
+    livros = 0
+    temcracha = False
+    
     def ___init___(self):
         super().__init__()
         self.sprites = []
@@ -39,7 +46,7 @@ class coletavel(pygame.sprite.Sprite):
         if self.rect.right < 0:
             self.kill()
 
-    def efeito(self, jogador, estado):
+    def efeito(self):
         pass
 
 # classe cracha com posicao, sprite e funcao
@@ -50,8 +57,8 @@ class Cracha(coletavel):
         self.inicio = (1500, 300)
         self.carregarimagens()
 
-    def efeito(self, jogador, estado):
-        estado.temcracha = True
+    def efeito(self):
+        coletavel.temcracha = True
 
 # classe relogio 
 
@@ -63,8 +70,8 @@ class Relogio(coletavel):
         self.inicio = (900, 250)
         self.carregarimagens()
 
-    def efeito(self, jogador, estado):
-        estado.tempo += 30
+    def efeito(self):
+        coletavel.tempo += 30
 
 # classe para livros
 class Livro(coletavel):
@@ -75,8 +82,8 @@ class Livro(coletavel):
         self.inicio = (500, 300)
         self.carregarimagens()
 
-    def efeito(self, jogador, estado):
-        estado.livros += 1
+    def efeito(self):
+        coletavel.livros += 1
 
 # classes energeticos 
 
@@ -85,8 +92,8 @@ class Energetico(coletavel):
         super().___init___()
         self.recarga = 10
 
-    def efeito(self, jogador, estado):
-        jogador.energia = min(jogador.energia + self.recarga, jogador.energiamax)
+    def efeito(self):
+        coletavel.energia = min(coletavel.energia + self.recarga, coletavel.energiamax)
 
 class verde(Energetico):
     def ___init___(self):
