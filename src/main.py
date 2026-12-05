@@ -6,6 +6,8 @@ from menu import Menu
 from jogar import Jogar
 from instrucoes import Instrucoes
 from creditos import Creditos 
+from coleta import coletavel, Cracha, Relogio, Livro, verde, vermelho, laranja
+from hud import HUD
 
 
 pygame.init()
@@ -24,6 +26,11 @@ jogar = Jogar(LARGURA, ALTURA)
 instrucoes = Instrucoes(LARGURA, ALTURA)
 creditos = Creditos(LARGURA, ALTURA)
 tela_atual = "menu"
+
+# coletaveis 
+
+todos = pygame.sprite.Group()
+todos.add(Cracha(), Relogio(), Livro(), verde(), vermelho(), laranja())
 
 while True:
     for event in pygame.event.get():
